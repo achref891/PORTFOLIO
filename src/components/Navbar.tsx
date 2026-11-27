@@ -1,30 +1,18 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  Shield, 
-  Github, 
-  Linkedin, 
-  Menu, 
-  X, 
-  Volume2, 
-  VolumeX, 
-  Download
-} from 'lucide-react';
+import { Shield, Github, Linkedin, Menu, X, Download } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
-import { cyberSound } from '../utils/cyberSound';
 
 interface NavbarProps {
   activeSection: string;
   setActiveSection: (section: string) => void;
-  onOpenTerminal: () => void;
+  onOpenTerminal?: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ activeSection, setActiveSection, onOpenTerminal }) => {
+export const Navbar: React.FC<NavbarProps> = ({ activeSection, setActiveSection }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [isAudioOn, setIsAudioOn] = useState(false);
 
   useEffect(() => {
-    setIsAudioOn(cyberSound.isEnabled());
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
     };
@@ -32,25 +20,18 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, setActiveSection,
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const toggleSound = () => {
-    const next = !isAudioOn;
-    setIsAudioOn(next);
-    cyberSound.setEnabled(next);
-  };
-
   const navLinks = [
     { id: 'hero', label: 'Home' },
     { id: 'about', label: 'About' },
-    { id: 'certifications', label: 'Certifications' },
-    { id: 'skills', label: 'Skills' },
     { id: 'projects', label: 'Projects' },
+    { id: 'skills', label: 'Skills' },
+    { id: 'certifications', label: 'Certifications' },
+    { id: 'timeline', label: 'Experience' },
     { id: 'writeups', label: 'Writeups' },
-    { id: 'timeline', label: 'Timeline' },
     { id: 'contact', label: 'Contact' },
   ];
 
   const scrollTo = (id: string) => {
-    cyberSound.playChirp();
     setActiveSection(id);
     setMobileMenuOpen(false);
     const element = document.getElementById(id);
@@ -60,7 +41,6 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, setActiveSection,
   };
 
   const downloadCV = () => {
-    cyberSound.playAccessGranted();
     const link = document.createElement('a');
     link.href = PERSONAL_INFO.cvFile;
     link.download = 'Achref_Saidani_CV.pdf';
@@ -69,90 +49,75 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, setActiveSection,
 
   return (
     <header 
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 font-mono-cyber ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 font-sans ${
         isScrolled 
-          ? 'bg-[#040612]/90 backdrop-blur-md border-b border-cyber-cyan/20 shadow-[0_4px_30px_rgba(0,0,0,0.8)]' 
-          : 'bg-transparent border-b border-white/5 py-2'
+          ? 'bg-[#050816]/95 backdrop-blur-md border-b border-cyan-500/20 shadow-lg shadow-black/40' 
+          : 'bg-transparent border-b border-white/5 py-1'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-14">
+        <div className="flex items-center justify-between h-16">
           
-          {/* Logo / Handle - Clicking 3 times triggers terminal easter egg */}
+          {/* Logo & Identity */}
           <div className="flex items-center space-x-3">
             <button 
               onClick={() => scrollTo('hero')} 
-              className="flex items-center space-x-2 text-cyber-cyan font-bold text-sm tracking-wider hover:text-glow-cyan transition-all group"
+              className="flex items-center space-x-2.5 text-left group focus:outline-none focus:ring-2 focus:ring-cyan-400 rounded-md p-1"
+              aria-label="Achref Saidani Portfolio Home"
             >
-              <div className="relative p-1 rounded border border-cyber-cyan/40 bg-cyber-card group-hover:border-cyber-cyan transition-colors">
-                <Shield className="w-4 h-4 text-cyber-cyan" />
-                <span className="absolute -top-1 -right-1 w-2 h-2 bg-cyber-green rounded-full animate-ping" />
+              <div className="p-1.5 rounded-lg border border-cyan-500/30 bg-[#091024] group-hover:border-cyan-400 transition-colors">
+                <Shield className="w-4 h-4 text-cyan-400" />
               </div>
-              <span className="text-white group-hover:text-cyber-cyan transition-colors">&lt;ACHREF.SEC /&gt;</span>
+              <div>
+                <span className="font-bold text-sm tracking-wide text-white group-hover:text-cyan-400 transition-colors">
+                  Achref Saidani
+                </span>
+                <span className="hidden sm:block text-[10px] font-mono text-cyan-400/80 -mt-0.5">
+                  achref.sec // TEK-UP
+                </span>
+              </div>
             </button>
-            
-            {/* System Status Pill */}
-            <div className="hidden lg:flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full bg-cyber-card/80 border border-cyber-cyan/30 text-[11px] text-cyber-cyan">
-              <span className="w-1.5 h-1.5 rounded-full bg-cyber-green animate-pulse" />
-              <span>DEFENSE: ACTIVE</span>
-            </div>
           </div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-1 lg:space-x-2">
+          <nav className="hidden md:flex items-center space-x-1 lg:space-x-1.5" aria-label="Main Navigation">
             {navLinks.map((link) => (
               <button
                 key={link.id}
                 onClick={() => scrollTo(link.id)}
-                className={`px-2.5 py-1 text-xs rounded transition-all duration-200 relative ${
+                className={`px-3 py-1.5 text-xs font-medium rounded-md transition-all duration-150 relative focus:outline-none focus:ring-2 focus:ring-cyan-400 ${
                   activeSection === link.id
-                    ? 'text-cyber-cyan bg-cyber-cyan/10 border border-cyber-cyan/30 shadow-[0_0_10px_rgba(0,243,255,0.2)]'
+                    ? 'text-cyan-400 bg-cyan-950/40 border border-cyan-500/30 font-semibold'
                     : 'text-gray-300 hover:text-white hover:bg-white/5'
                 }`}
               >
                 {link.label}
-                {activeSection === link.id && (
-                  <span className="absolute bottom-0 left-2 right-2 h-0.5 bg-cyber-cyan shadow-[0_0_6px_#00f3ff]" />
-                )}
               </button>
             ))}
           </nav>
 
-          {/* Header Controls & Socials */}
+          {/* Header Controls */}
           <div className="flex items-center space-x-2 sm:space-x-3">
             
-            {/* Download CV */}
+            {/* Download CV Button */}
             <button
               onClick={downloadCV}
-              className="px-3 py-1.5 rounded bg-[#07132a] border border-cyber-cyan/50 text-cyber-cyan hover:bg-cyber-cyan/20 hover:border-cyber-cyan hover:shadow-neon-cyan transition-all text-xs font-bold flex items-center space-x-1.5"
+              className="px-3.5 py-1.5 rounded-md bg-cyan-500/10 border border-cyan-400/40 text-cyan-300 hover:bg-cyan-400 hover:text-black hover:border-cyan-400 transition-all text-xs font-semibold flex items-center space-x-1.5 focus:outline-none focus:ring-2 focus:ring-cyan-400 shadow-sm"
               title="Download Achref Saidani CV (PDF)"
+              aria-label="Download Curriculum Vitae in PDF format"
             >
               <Download className="w-3.5 h-3.5" />
-              <span>CV.PDF</span>
-            </button>
-
-            {/* Cyber SFX Audio Toggle */}
-            <button
-              onClick={toggleSound}
-              className={`p-1.5 rounded border transition-colors ${
-                isAudioOn 
-                  ? 'border-cyber-green/50 bg-emerald-950/60 text-cyber-green shadow-[0_0_10px_rgba(0,255,102,0.3)]' 
-                  : 'border-white/10 bg-cyber-card text-gray-500 hover:text-gray-300'
-              }`}
-              title={isAudioOn ? 'Cyber SFX: ON' : 'Cyber SFX: OFF (Click to Enable)'}
-              aria-label="Sound Toggle"
-            >
-              {isAudioOn ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
+              <span>Download CV</span>
             </button>
 
             {/* Social Icons */}
-            <div className="hidden sm:flex items-center space-x-1 text-gray-400">
+            <div className="hidden sm:flex items-center space-x-1 text-gray-400 pl-1 border-l border-white/10">
               <a 
                 href={PERSONAL_INFO.github} 
                 target="_blank" 
                 rel="noopener noreferrer"
-                aria-label="GitHub Profile"
-                className="p-1.5 rounded hover:text-cyber-cyan hover:bg-cyber-cyan/10 transition-colors"
+                aria-label="GitHub Profile (opens in new window)"
+                className="p-1.5 rounded-md hover:text-cyan-400 hover:bg-white/5 transition-colors focus:outline-none focus:ring-2 focus:ring-cyan-400"
               >
                 <Github className="w-4 h-4" />
               </a>
@@ -160,8 +125,8 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, setActiveSection,
                 href={PERSONAL_INFO.linkedin} 
                 target="_blank" 
                 rel="noopener noreferrer"
-                aria-label="LinkedIn Profile"
-                className="p-1.5 rounded hover:text-cyber-cyan hover:bg-cyber-cyan/10 transition-colors"
+                aria-label="LinkedIn Profile (opens in new window)"
+                className="p-1.5 rounded-md hover:text-cyan-400 hover:bg-white/5 transition-colors focus:outline-none focus:ring-2 focus:ring-cyan-400"
               >
                 <Linkedin className="w-4 h-4" />
               </a>
@@ -170,8 +135,9 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, setActiveSection,
             {/* Mobile Menu Button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-1.5 rounded border border-cyber-cyan/30 text-cyber-cyan hover:bg-cyber-cyan/10 transition-colors"
-              aria-label="Toggle Menu"
+              className="md:hidden p-2 rounded-md border border-cyan-500/30 text-cyan-400 hover:bg-cyan-500/10 focus:outline-none focus:ring-2 focus:ring-cyan-400 transition-colors"
+              aria-label={mobileMenuOpen ? "Close Navigation Menu" : "Open Navigation Menu"}
+              aria-expanded={mobileMenuOpen}
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -181,34 +147,47 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, setActiveSection,
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-[#070b1e]/95 backdrop-blur-xl border-b border-cyber-cyan/30 px-4 py-4 space-y-2">
+        <div className="md:hidden bg-[#070c1d]/98 backdrop-blur-xl border-b border-cyan-500/20 px-4 py-4 space-y-1 shadow-2xl">
           {navLinks.map((link) => (
             <button
               key={link.id}
               onClick={() => scrollTo(link.id)}
-              className={`block w-full text-left px-3 py-2 rounded text-sm transition-all ${
+              className={`block w-full text-left px-3 py-2 rounded-md text-sm transition-all ${
                 activeSection === link.id
-                  ? 'text-cyber-cyan bg-cyber-cyan/15 border-l-2 border-cyber-cyan font-bold'
+                  ? 'text-cyan-400 bg-cyan-950/50 border-l-2 border-cyan-400 font-semibold'
                   : 'text-gray-300 hover:text-white hover:bg-white/5'
               }`}
             >
-              &gt; {link.label}
+              {link.label}
             </button>
           ))}
-          <div className="pt-3 border-t border-cyber-cyan/20 flex items-center justify-between text-xs text-gray-400">
+          
+          <div className="pt-3 mt-2 border-t border-white/10 flex items-center justify-between text-xs text-gray-400">
             <button
               onClick={downloadCV}
-              className="text-cyber-cyan font-bold flex items-center space-x-1"
+              className="text-cyan-400 font-medium flex items-center space-x-1.5 py-1"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Download CV (PDF)</span>
             </button>
 
             <div className="flex space-x-3">
-              <a href={PERSONAL_INFO.github} target="_blank" rel="noopener noreferrer" className="hover:text-cyber-cyan">
+              <a 
+                href={PERSONAL_INFO.github} 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="hover:text-cyan-400 p-1"
+                aria-label="GitHub Profile"
+              >
                 GitHub
               </a>
-              <a href={PERSONAL_INFO.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-cyber-cyan">
+              <a 
+                href={PERSONAL_INFO.linkedin} 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="hover:text-cyan-400 p-1"
+                aria-label="LinkedIn Profile"
+              >
                 LinkedIn
               </a>
             </div>

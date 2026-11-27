@@ -12,11 +12,27 @@ export interface Project {
   skills: string[];
   outcome: string;
   relevance: string;
-  repoUrl: string;
-  demoUrl?: string;
+  repoUrl?: string;
+  isInternalCaseStudy?: boolean;
   featured?: boolean;
-  status: 'Complete' | 'Active Development' | 'Research';
-  stars?: number;
+  status: 'Completed' | 'In Progress' | 'Research';
+}
+
+export interface InternshipCaseStudy {
+  id: string;
+  title: string;
+  organization: string;
+  period: string;
+  role: string;
+  environment: string;
+  summary: string;
+  architecture: string[];
+  keyActions: {
+    category: string;
+    details: string;
+  }[];
+  tools: string[];
+  outcome: string;
 }
 
 export interface Certification {
@@ -27,9 +43,10 @@ export interface Certification {
   year: string;
   why: string;
   skills: string[];
-  badgeColor: 'cyan' | 'magenta' | 'purple' | 'green';
-  status: 'Verified Credential' | 'Active';
+  badgeColor: 'cyan' | 'magenta' | 'purple' | 'blue';
+  status: string;
   verificationNote: string;
+  verificationUrl?: string;
 }
 
 export interface SecurityWriteup {
@@ -43,16 +60,10 @@ export interface SecurityWriteup {
   link: string;
 }
 
-export interface LabModule {
-  id: string;
-  title: string;
-  subtitle: string;
-  description: string;
-  status: 'ONLINE' | 'ACTIVE' | 'TESTED';
-  tools: string[];
-  metrics: { label: string; value: string }[];
-  actionLabel: string;
-  category: string;
+export interface SkillItem {
+  name: string;
+  desc: string;
+  focus?: string;
 }
 
 export interface SkillCategory {
@@ -60,7 +71,7 @@ export interface SkillCategory {
   tag: string;
   iconName: string;
   accent: 'cyan' | 'magenta' | 'purple' | 'blue' | 'green';
-  skills: { name: string; level: string; desc: string }[];
+  skills: SkillItem[];
 }
 
 export interface TimelineEvent {
@@ -68,7 +79,8 @@ export interface TimelineEvent {
   role: string;
   institution: string;
   location: string;
-  type: 'Education' | 'Experience' | 'Certification' | 'Milestone';
+  type: 'Education' | 'Experience' | 'Certification';
+  summary: string;
   details: string[];
   tags: string[];
 }

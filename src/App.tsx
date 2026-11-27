@@ -3,16 +3,15 @@ import { CyberBackground } from './components/CyberBackground';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { AboutSection } from './components/AboutSection';
-import { CertificationsSection } from './components/CertificationsSection';
-import { SkillsSection } from './components/SkillsSection';
 import { ProjectsSection } from './components/ProjectsSection';
-import { WriteupsSection } from './components/WriteupsSection';
+import { SkillsSection } from './components/SkillsSection';
+import { CertificationsSection } from './components/CertificationsSection';
 import { TimelineSection } from './components/TimelineSection';
+import { WriteupsSection } from './components/WriteupsSection';
 import { ContactSection } from './components/ContactSection';
 import { CyberTerminalModal } from './components/CyberTerminalModal';
 import { PERSONAL_INFO } from './data/portfolioData';
-import { Shield, Github, Linkedin, ArrowUp, Download } from 'lucide-react';
-import { cyberSound } from './utils/cyberSound';
+import { Shield, Github, Linkedin, ArrowUp, Download, Terminal, Mail } from 'lucide-react';
 
 export const App: React.FC = () => {
   const [activeSection, setActiveSection] = useState('hero');
@@ -20,13 +19,6 @@ export const App: React.FC = () => {
 
   // Keyboard shortcut listener (` or ~ to toggle CLI)
   useEffect(() => {
-    // Cyber console greeting for curious developers & security auditors
-    console.log(
-      "%c[!] ACHREF.SEC // OPERATIVE TERMINAL DETECTED\n%cPress the ` (backtick) key or click the hero prompt to engage the secret CTF challenge.",
-      'color: #00f3ff; font-weight: bold; font-size: 14px;',
-      'color: #ff007f; font-size: 12px;'
-    );
-
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === '`' || e.key === '~') {
         const activeTag = (document.activeElement?.tagName || '').toLowerCase();
@@ -49,13 +41,11 @@ export const App: React.FC = () => {
   };
 
   const scrollToTop = () => {
-    cyberSound.playChirp();
     window.scrollTo({ top: 0, behavior: 'smooth' });
     setActiveSection('hero');
   };
 
   const downloadCV = () => {
-    cyberSound.playAccessGranted();
     const link = document.createElement('a');
     link.href = PERSONAL_INFO.cvFile;
     link.download = 'Achref_Saidani_CV.pdf';
@@ -63,9 +53,9 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#040612] text-gray-100 relative selection:bg-cyber-cyan selection:text-black font-sans">
+    <div className="min-h-screen bg-[#050816] text-gray-100 relative selection:bg-cyan-400 selection:text-black font-sans">
       
-      {/* Background Cybernetic Canvas & Grid */}
+      {/* Background Cybernetic Canvas & Ambient Grid */}
       <CyberBackground />
 
       {/* Futuristic Command Header */}
@@ -75,35 +65,35 @@ export const App: React.FC = () => {
         onOpenTerminal={() => setIsTerminalOpen(true)}
       />
 
-      {/* Main Command Center Dashboard */}
+      {/* Main Content Flow: Ordered logically for technical recruiters */}
       <main className="relative z-10">
         
-        {/* Hero Section */}
+        {/* 1. Hero Section */}
         <Hero 
           onExploreProjects={() => scrollTo('projects')} 
           onContactMe={() => scrollTo('contact')} 
           onOpenTerminal={() => setIsTerminalOpen(true)}
         />
 
-        {/* About Dossier */}
+        {/* 2. About Me Dossier */}
         <AboutSection />
 
-        {/* Certifications (eJPT & eWPT) */}
-        <CertificationsSection />
-
-        {/* Technical Arsenal & Matrix */}
-        <SkillsSection />
-
-        {/* Featured Projects Grid */}
+        {/* 3. Selected Projects (CNI Case Study & Top Public GitHub Repos) */}
         <ProjectsSection />
 
-        {/* Security Research & Writeups */}
-        <WriteupsSection />
+        {/* 4. Technical Skills & Arsenal */}
+        <SkillsSection />
 
-        {/* Experience & Education Timeline */}
+        {/* 5. Professional Certifications & Training */}
+        <CertificationsSection />
+
+        {/* 6. Experience & Education Timeline */}
         <TimelineSection />
 
-        {/* Contact Console */}
+        {/* 7. Security Research & CTF Writeups */}
+        <WriteupsSection />
+
+        {/* 8. Contact & Communications */}
         <ContactSection />
 
       </main>
@@ -114,54 +104,46 @@ export const App: React.FC = () => {
         onClose={() => setIsTerminalOpen(false)} 
       />
 
-      {/* Floating CLI Widget — bottom-right */}
+      {/* Tasteful Floating CLI Trigger in bottom-right */}
       {!isTerminalOpen && (
         <button
-          onClick={() => { cyberSound.playChirp(); setIsTerminalOpen(true); }}
-          title="Open Operative Shell [` key]"
-          className="fixed bottom-6 right-6 z-50 flex items-center space-x-2 px-4 py-2.5 rounded-lg bg-[#0d001a]/90 border border-cyber-magenta/60 text-cyber-magenta hover:bg-cyber-magenta/20 hover:border-cyber-magenta hover:shadow-neon-magenta backdrop-blur-md transition-all duration-200 group font-mono text-sm font-bold"
-          style={{ boxShadow: '0 0 18px rgba(255,0,127,0.25)' }}
+          onClick={() => setIsTerminalOpen(true)}
+          title="Open interactive terminal [` key]"
+          aria-label="Open Interactive Terminal Shell"
+          className="fixed bottom-6 right-6 z-40 flex items-center space-x-2 px-3.5 py-2 rounded-lg bg-[#070d24]/90 border border-cyan-500/40 text-cyan-300 hover:bg-cyan-950 hover:border-cyan-400 hover:text-white shadow-lg shadow-black/60 backdrop-blur-md transition-all duration-150 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-cyan-400"
         >
-          <span className="text-lg leading-none group-hover:animate-pulse">&gt;_</span>
-          <span className="tracking-widest">CLI</span>
-          {/* Pulsing ring */}
-          <span className="absolute -top-1 -right-1 w-3 h-3">
-            <span className="absolute inline-flex h-full w-full rounded-full bg-cyber-magenta opacity-50 animate-ping" />
-            <span className="relative inline-flex rounded-full h-3 w-3 bg-cyber-magenta/80" />
-          </span>
+          <Terminal className="w-3.5 h-3.5 text-cyan-400" />
+          <span className="font-semibold">&gt;_ CLI</span>
         </button>
       )}
 
       {/* Footer */}
-      <footer className="relative z-10 border-t border-cyber-cyan/15 bg-[#02040c]/90 backdrop-blur-md py-8 font-mono-cyber text-xs">
+      <footer className="relative z-10 border-t border-white/10 bg-[#040612]/95 backdrop-blur-md py-8 text-xs font-sans">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-gray-400">
           
           <div className="flex items-center space-x-2">
-            <button
-              onClick={() => setIsTerminalOpen(true)}
-              className="flex items-center space-x-2 text-white font-bold hover:text-cyber-cyan transition-colors cursor-pointer"
-              title="Click to engage Operative Console"
-            >
-              <Shield className="w-4 h-4 text-cyber-cyan" />
-              <span>&lt;ACHREF.SEC /&gt;</span>
-            </button>
-            <span>• © 2026 Achref Saidani. All rights reserved.</span>
+            <div className="flex items-center space-x-2 text-white font-semibold">
+              <Shield className="w-4 h-4 text-cyan-400" />
+              <span>Achref Saidani</span>
+            </div>
+            <span>&bull; &copy; {new Date().getFullYear()} All rights reserved.</span>
           </div>
 
-          <div className="flex items-center space-x-4 sm:space-x-6">
+          <div className="flex items-center space-x-5">
             <button
               onClick={downloadCV}
-              className="text-cyber-cyan hover:underline flex items-center space-x-1"
+              className="text-cyan-400 hover:underline flex items-center space-x-1 font-medium"
             >
               <Download className="w-3.5 h-3.5" />
-              <span>Download CV (PDF)</span>
+              <span>Download CV</span>
             </button>
 
             <a 
               href={PERSONAL_INFO.github} 
               target="_blank" 
               rel="noopener noreferrer" 
-              className="hover:text-cyber-cyan transition-colors flex items-center space-x-1"
+              className="hover:text-cyan-400 transition-colors flex items-center space-x-1"
+              aria-label="GitHub Profile"
             >
               <Github className="w-3.5 h-3.5" />
               <span>GitHub</span>
@@ -171,7 +153,8 @@ export const App: React.FC = () => {
               href={PERSONAL_INFO.linkedin} 
               target="_blank" 
               rel="noopener noreferrer" 
-              className="hover:text-cyber-cyan transition-colors flex items-center space-x-1"
+              className="hover:text-cyan-400 transition-colors flex items-center space-x-1"
+              aria-label="LinkedIn Profile"
             >
               <Linkedin className="w-3.5 h-3.5" />
               <span>LinkedIn</span>
@@ -179,8 +162,8 @@ export const App: React.FC = () => {
 
             <button
               onClick={scrollToTop}
-              className="p-2 rounded bg-cyber-card border border-cyber-cyan/30 text-cyber-cyan hover:bg-cyber-cyan/15 transition-all"
-              aria-label="Scroll to top"
+              className="p-2 rounded-lg bg-slate-900 border border-white/10 text-gray-400 hover:text-white hover:border-cyan-400 transition-all focus:outline-none focus:ring-2 focus:ring-cyan-400"
+              aria-label="Scroll back to top of page"
               title="Return to top"
             >
               <ArrowUp className="w-4 h-4" />

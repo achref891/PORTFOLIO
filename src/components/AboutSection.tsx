@@ -4,38 +4,54 @@ import {
   MapPin, 
   GraduationCap, 
   Briefcase, 
-  Code, 
   Copy, 
   Check, 
   Terminal, 
-  Activity,
-  Layers,
-  Award,
   Globe2,
-  ShieldCheck
+  ShieldCheck,
+  CheckCircle2
 } from 'lucide-react';
-import { PERSONAL_INFO } from '../data/portfolioData';
+import { PERSONAL_INFO, CNI_CASE_STUDY } from '../data/portfolioData';
 
 export const AboutSection: React.FC = () => {
   const [copied, setCopied] = useState(false);
 
   const jsonProfile = {
-    name: PERSONAL_INFO.name,
-    headline: PERSONAL_INFO.title,
+    candidate: PERSONAL_INFO.name,
+    role: "Cybersecurity Engineering Student",
     location: PERSONAL_INFO.location,
-    status: PERSONAL_INFO.status,
+    targetPositions: [
+      "Penetration Testing Intern / Junior",
+      "Security Engineering Intern / Junior",
+      "SOC / Detection Engineering Intern"
+    ],
     education: {
-      institution: PERSONAL_INFO.education,
-      degree: "Cybersecurity Engineering",
-      focus: ["Offensive Security", "Web Pentesting", "SOC Detection"]
+      engineering: {
+        institution: PERSONAL_INFO.education,
+        degree: PERSONAL_INFO.degree,
+        activities: ["Securinets TEK-UP Club", "CTF Competitions"]
+      },
+      undergraduate: {
+        institution: "Faculty of Sciences of Bizerte",
+        degree: PERSONAL_INFO.undergrad
+      }
     },
-    internship: {
-      organization: PERSONAL_INFO.internship,
-      project: "Layered Web Security Architecture",
-      stack: ["BunkerWeb WAF", "ModSecurity", "OWASP CRS", "Ubuntu 24.04 Hardening"]
+    internshipExperience: {
+      organization: CNI_CASE_STUDY.organization,
+      scope: "Layered Web Application Security in a Controlled Environment",
+      stack: ["BunkerWeb WAF", "ModSecurity", "OWASP CRS", "Ubuntu Linux Hardening", "Nginx", "DVWA"]
     },
-    certifications: ["eJPTv2 (Junior Penetration Tester)", "eWPT (Web Application Penetration Tester)"],
-    coreTools: ["Wazuh", "Burp Suite", "Nmap", "BunkerWeb", "Hydra", "Docker", "Python", "n8n"]
+    certificationGoals: ["eJPT (Junior Penetration Tester)", "eWPT (Web Application Penetration Tester)"],
+    primaryTechnicalStack: [
+      "Wazuh SIEM",
+      "Burp Suite",
+      "Nmap",
+      "BunkerWeb",
+      "Python",
+      "Linux Server Hardening",
+      "Docker",
+      "n8n Automation"
+    ]
   };
 
   const copyJson = () => {
@@ -45,185 +61,162 @@ export const AboutSection: React.FC = () => {
   };
 
   return (
-    <section id="about" className="py-16 relative">
+    <section id="about" className="py-16 lg:py-20 relative font-sans">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="flex items-center space-x-3 mb-8">
-          <div className="p-1.5 rounded bg-cyber-card border border-cyber-cyan/30 text-cyber-cyan">
+        <div className="flex items-center space-x-3 mb-10">
+          <div className="p-2 rounded-lg bg-cyan-950/60 border border-cyan-500/30 text-cyan-400">
             <User className="w-5 h-5" />
           </div>
           <div>
-            <span className="text-xs font-mono-cyber text-cyber-cyan tracking-widest uppercase">01 // Dossier</span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white">About The Operative</h2>
+            <span className="text-xs font-mono text-cyan-400 tracking-wider uppercase">01 // Background &amp; Profile</span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-white">About Me</h2>
           </div>
         </div>
 
-        {/* Dashboard Cards Grid matching the Reference Design */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        {/* 2-Column Responsive Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
-          {/* Left Profile Overview Card (lg:col-span-6) */}
-          <div className="lg:col-span-6 cyber-panel rounded-xl p-6 border border-cyber-cyan/30 shadow-cyber-card space-y-6">
+          {/* Left Column: Bio & Core Facts (6 cols) */}
+          <div className="lg:col-span-6 rounded-2xl bg-[#090e23]/80 border border-cyan-500/20 p-6 sm:p-8 space-y-6 shadow-xl shadow-black/40">
             
-            <div className="flex items-center justify-between pb-3 border-b border-cyber-cyan/15 text-xs font-mono-cyber">
-              <span className="text-cyber-cyan font-bold">OPERATIVE PROFILE</span>
-              <span className="text-gray-400">ID: SEC-891</span>
+            <div className="flex items-center justify-between pb-3 border-b border-white/10 text-xs font-mono">
+              <span className="text-cyan-400 font-semibold uppercase">Candidate Background</span>
+              <span className="text-gray-400">TEK-UP Engineering</span>
             </div>
 
-            {/* Profile Avatar & Header matching Reference UI */}
-            <div className="flex items-center space-x-4">
-              <div className="relative shrink-0">
-                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full p-0.5 bg-gradient-to-tr from-cyber-cyan via-cyber-purple to-cyber-magenta shadow-[0_0_15px_rgba(0,243,255,0.4)]">
-                  <img
-                    src="./achref-portrait.jpg"
-                    alt="Achref Saidani"
-                    className="w-full h-full object-cover object-top rounded-full"
-                    onError={(e) => {
-                      const target = e.target as HTMLImageElement;
-                      if (target.src.indexOf('achref-avatar.jpg') === -1) {
-                        target.src = './achref-avatar.jpg';
-                      }
-                    }}
-                  />
-                </div>
-                <span className="absolute bottom-0 right-0 w-3.5 h-3.5 bg-cyber-green rounded-full border-2 border-[#040612] animate-pulse" />
-              </div>
-
-              <div className="space-y-1">
-                <h3 className="text-lg sm:text-xl font-bold text-white flex items-center space-x-1.5">
-                  <span>Achref Saidani</span>
-                  <ShieldCheck className="w-4 h-4 text-cyber-cyan" />
-                </h3>
-                <p className="text-xs font-mono-cyber text-cyber-cyan">
-                  Cybersecurity Enthusiast &amp; Penetration Tester
-                </p>
-                <div className="flex flex-wrap gap-2 pt-0.5 text-[10px] font-mono-cyber text-gray-400">
-                  <span className="flex items-center space-x-1">
-                    <MapPin className="w-3 h-3 text-cyber-purple" />
-                    <span>Tunis, Tunisia</span>
-                  </span>
-                  <span>•</span>
-                  <span>TEK-UP Engineering</span>
-                </div>
-              </div>
+            {/* Profile Intro */}
+            <div className="space-y-4 text-gray-300 text-sm sm:text-base leading-relaxed">
+              <p>
+                {PERSONAL_INFO.fullBio}
+              </p>
+              <p>
+                My educational background bridges low-level telecommunications fundamentals with practical cyber defense and offensive methodology. I focus on understanding attack vectors deeply—from application logic to packet flows—and applying that knowledge to construct reliable detections and hardened systems.
+              </p>
             </div>
 
-            <p className="text-gray-200 text-sm leading-relaxed">
-              {PERSONAL_INFO.fullBio}
-            </p>
-
-            {/* Structured Facts Matrix */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs font-mono-cyber">
+            {/* Structured Academic & Experience Matrix */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs font-mono">
               
-              <div className="p-3 rounded bg-[#070b1e] border border-cyber-cyan/15 flex items-start space-x-2.5">
-                <GraduationCap className="w-4 h-4 text-cyber-cyan shrink-0 mt-0.5" />
-                <div>
-                  <span className="text-gray-400 block text-[10px] uppercase">Education</span>
-                  <span className="text-white font-bold">{PERSONAL_INFO.education}</span>
-                  <span className="text-gray-400 block text-[10px]">Cybersecurity Engineering</span>
+              <div className="p-3.5 rounded-xl bg-[#060a1d] border border-cyan-500/20 space-y-1">
+                <div className="flex items-center space-x-2 text-cyan-400">
+                  <GraduationCap className="w-4 h-4" />
+                  <span className="text-[11px] uppercase font-semibold text-gray-400">Engineering Degree</span>
                 </div>
+                <div className="text-white font-bold">{PERSONAL_INFO.education}</div>
+                <div className="text-gray-400 text-[11px]">Computer Science &bull; Cybersecurity</div>
               </div>
 
-              <div className="p-3 rounded bg-[#070b1e] border border-cyber-magenta/15 flex items-start space-x-2.5">
-                <Briefcase className="w-4 h-4 text-cyber-magenta shrink-0 mt-0.5" />
-                <div>
-                  <span className="text-gray-400 block text-[10px] uppercase">Experience</span>
-                  <span className="text-white font-bold">{PERSONAL_INFO.internship}</span>
-                  <span className="text-cyber-magenta block text-[10px]">Layered Web Security &amp; WAF</span>
+              <div className="p-3.5 rounded-xl bg-[#060a1d] border border-cyan-500/20 space-y-1">
+                <div className="flex items-center space-x-2 text-cyan-400">
+                  <Briefcase className="w-4 h-4" />
+                  <span className="text-[11px] uppercase font-semibold text-gray-400">Internship Experience</span>
                 </div>
+                <div className="text-white font-bold">{CNI_CASE_STUDY.organization}</div>
+                <div className="text-gray-400 text-[11px]">Controlled Web Defense Setup</div>
               </div>
 
-              <div className="p-3 rounded bg-[#070b1e] border border-cyber-purple/15 flex items-start space-x-2.5">
-                <MapPin className="w-4 h-4 text-cyber-purple shrink-0 mt-0.5" />
-                <div>
-                  <span className="text-gray-400 block text-[10px] uppercase">Location</span>
-                  <span className="text-white font-bold">{PERSONAL_INFO.location}</span>
-                  <span className="text-gray-400 block text-[10px]">Open to Engineering Roles</span>
+              <div className="p-3.5 rounded-xl bg-[#060a1d] border border-cyan-500/20 space-y-1">
+                <div className="flex items-center space-x-2 text-cyan-400">
+                  <MapPin className="w-4 h-4" />
+                  <span className="text-[11px] uppercase font-semibold text-gray-400">Location &amp; Mobility</span>
                 </div>
+                <div className="text-white font-bold">{PERSONAL_INFO.location}</div>
+                <div className="text-gray-400 text-[11px]">Open to on-site &amp; remote roles</div>
               </div>
 
-              <div className="p-3 rounded bg-[#070b1e] border border-cyber-green/15 flex items-start space-x-2.5">
-                <Globe2 className="w-4 h-4 text-cyber-green shrink-0 mt-0.5" />
-                <div>
-                  <span className="text-gray-400 block text-[10px] uppercase">Languages</span>
-                  <span className="text-white font-bold">Arabic, English, French</span>
-                  <span className="text-gray-400 block text-[10px]">Trilingual Technical Comms</span>
+              <div className="p-3.5 rounded-xl bg-[#060a1d] border border-cyan-500/20 space-y-1">
+                <div className="flex items-center space-x-2 text-cyan-400">
+                  <Globe2 className="w-4 h-4" />
+                  <span className="text-[11px] uppercase font-semibold text-gray-400">Languages</span>
                 </div>
+                <div className="text-white font-bold">Arabic, English, French</div>
+                <div className="text-gray-400 text-[11px]">Trilingual technical communication</div>
               </div>
 
             </div>
 
-            {/* Quick Metrics Counter Row */}
-            <div className="grid grid-cols-4 gap-2 pt-2 border-t border-cyber-cyan/15 text-center font-mono-cyber">
-              <div className="p-2 rounded bg-black/40 border border-white/5">
-                <span className="text-lg font-bold text-cyber-cyan block">6</span>
-                <span className="text-[9px] text-gray-400 uppercase">Repos</span>
-              </div>
-              <div className="p-2 rounded bg-black/40 border border-white/5">
-                <span className="text-lg font-bold text-cyber-magenta block">2</span>
-                <span className="text-[9px] text-gray-400 uppercase">Certs</span>
-              </div>
-              <div className="p-2 rounded bg-black/40 border border-white/5">
-                <span className="text-lg font-bold text-cyber-purple block">500+</span>
-                <span className="text-[9px] text-gray-400 uppercase">Simulations</span>
-              </div>
-              <div className="p-2 rounded bg-black/40 border border-white/5">
-                <span className="text-lg font-bold text-cyber-green block">100%</span>
-                <span className="text-[9px] text-gray-400 uppercase">Validated</span>
+            {/* Honest Focus Competencies */}
+            <div className="pt-3 border-t border-white/10 space-y-2">
+              <span className="text-xs font-mono uppercase tracking-wider text-gray-400 block">Core Technical Focus Areas:</span>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                <div className="flex items-center space-x-2 text-gray-300">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+                  <span>OWASP Top 10 Web Security</span>
+                </div>
+                <div className="flex items-center space-x-2 text-gray-300">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+                  <span>Wazuh SIEM &amp; Telemetry</span>
+                </div>
+                <div className="flex items-center space-x-2 text-gray-300">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+                  <span>Linux Server Hardening</span>
+                </div>
+                <div className="flex items-center space-x-2 text-gray-300">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+                  <span>Python &amp; n8n Automation</span>
+                </div>
               </div>
             </div>
 
           </div>
 
-          {/* Right Interactive JSON Terminal Inspector (lg:col-span-6) */}
-          <div className="lg:col-span-6 cyber-panel rounded-xl p-5 border border-cyber-cyan/30 shadow-cyber-card flex flex-col justify-between">
+          {/* Right Column: Structured JSON Dossier (6 cols) */}
+          <div className="lg:col-span-6 rounded-2xl bg-[#060a1d] border border-cyan-500/25 p-6 shadow-xl shadow-black/40 flex flex-col justify-between">
             
-            {/* Terminal Header */}
             <div>
-              <div className="flex items-center justify-between pb-3 mb-3 border-b border-cyber-cyan/15 text-xs font-mono-cyber">
-                <div className="flex items-center space-x-2">
-                  <Terminal className="w-4 h-4 text-cyber-cyan" />
-                  <span className="text-cyber-cyan font-bold">$ cat operative-info.json</span>
+              {/* Header with copy button */}
+              <div className="flex items-center justify-between pb-3 mb-3 border-b border-white/10 text-xs font-mono">
+                <div className="flex items-center space-x-2 text-cyan-400 font-semibold">
+                  <Terminal className="w-4 h-4" />
+                  <span>candidate-profile.json</span>
                 </div>
                 <button
                   onClick={copyJson}
-                  className="flex items-center space-x-1 px-2 py-0.5 rounded bg-white/5 border border-white/10 text-gray-300 hover:text-cyber-cyan hover:border-cyber-cyan/40 transition-colors text-[11px]"
+                  className="flex items-center space-x-1.5 px-2.5 py-1 rounded bg-white/5 border border-white/10 text-gray-300 hover:text-cyan-400 hover:border-cyan-400/40 transition-colors text-xs focus:outline-none focus:ring-2 focus:ring-cyan-400"
+                  aria-label="Copy JSON profile to clipboard"
                 >
-                  {copied ? <Check className="w-3.5 h-3.5 text-cyber-green" /> : <Copy className="w-3.5 h-3.5" />}
+                  {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
                   <span>{copied ? 'Copied' : 'Copy JSON'}</span>
                 </button>
               </div>
 
-              {/* Syntax Highlighted JSON Code Display */}
-              <div className="bg-[#03050f] rounded-lg p-4 font-mono-cyber text-[12px] text-gray-300 overflow-x-auto border border-white/5 max-h-[380px] leading-relaxed">
+              {/* Syntax Highlighted JSON Preview */}
+              <div className="bg-[#030612] rounded-xl p-4 font-mono text-[11px] sm:text-xs text-gray-300 overflow-x-auto border border-white/5 max-h-[460px] leading-relaxed">
                 <pre>
                   <code>
                     <span className="text-gray-500">&#123;</span>{'\n'}
-                    {'  '}<span className="text-cyber-cyan">&quot;name&quot;</span>: <span className="text-emerald-400">&quot;{jsonProfile.name}&quot;</span>,{'\n'}
-                    {'  '}<span className="text-cyber-cyan">&quot;headline&quot;</span>: <span className="text-emerald-400">&quot;{jsonProfile.headline}&quot;</span>,{'\n'}
-                    {'  '}<span className="text-cyber-cyan">&quot;location&quot;</span>: <span className="text-emerald-400">&quot;{jsonProfile.location}&quot;</span>,{'\n'}
-                    {'  '}<span className="text-cyber-cyan">&quot;education&quot;</span>: &#123;{'\n'}
-                    {'    '}<span className="text-cyber-magenta">&quot;institution&quot;</span>: <span className="text-emerald-400">&quot;TEK-UP University&quot;</span>,{'\n'}
-                    {'    '}<span className="text-cyber-magenta">&quot;degree&quot;</span>: <span className="text-emerald-400">&quot;Cybersecurity Engineering&quot;</span>{'\n'}
-                    {'  '}&#125;,{'\n'}
-                    {'  '}<span className="text-cyber-cyan">&quot;internship&quot;</span>: &#123;{'\n'}
-                    {'    '}<span className="text-cyber-magenta">&quot;org&quot;</span>: <span className="text-emerald-400">&quot;Centre National de l&apos;Informatique (CNI)&quot;</span>,{'\n'}
-                    {'    '}<span className="text-cyber-magenta">&quot;work&quot;</span>: <span className="text-emerald-400">&quot;BunkerWeb WAF + ModSecurity CRS Hardening&quot;</span>{'\n'}
-                    {'  '}&#125;,{'\n'}
-                    {'  '}<span className="text-cyber-cyan">&quot;certifications&quot;</span>: [{'\n'}
-                    {'    '}<span className="text-yellow-400">&quot;eJPTv2 – Junior Penetration Tester&quot;</span>,{'\n'}
-                    {'    '}<span className="text-yellow-400">&quot;eWPT – Web Application Penetration Tester&quot;</span>{'\n'}
+                    {'  '}<span className="text-cyan-400">&quot;candidate&quot;</span>: <span className="text-emerald-400">&quot;{jsonProfile.candidate}&quot;</span>,{'\n'}
+                    {'  '}<span className="text-cyan-400">&quot;role&quot;</span>: <span className="text-emerald-400">&quot;{jsonProfile.role}&quot;</span>,{'\n'}
+                    {'  '}<span className="text-cyan-400">&quot;location&quot;</span>: <span className="text-emerald-400">&quot;{jsonProfile.location}&quot;</span>,{'\n'}
+                    {'  '}<span className="text-cyan-400">&quot;targetPositions&quot;</span>: [{'\n'}
+                    {'    '}<span className="text-amber-300">&quot;Penetration Testing Intern / Junior&quot;</span>,{'\n'}
+                    {'    '}<span className="text-amber-300">&quot;Security Engineering Intern / Junior&quot;</span>,{'\n'}
+                    {'    '}<span className="text-amber-300">&quot;SOC / Detection Engineering Intern&quot;</span>{'\n'}
                     {'  '}],{'\n'}
-                    {'  '}<span className="text-cyber-cyan">&quot;status&quot;</span>: <span className="text-cyber-green">&quot;ONLINE_READY&quot;</span>{'\n'}
+                    {'  '}<span className="text-cyan-400">&quot;education&quot;</span>: &#123;{'\n'}
+                    {'    '}<span className="text-purple-400">&quot;engineering&quot;</span>: <span className="text-emerald-400">&quot;TEK-UP (Cybersecurity)&quot;</span>,{'\n'}
+                    {'    '}<span className="text-purple-400">&quot;undergraduate&quot;</span>: <span className="text-emerald-400">&quot;Faculty of Sciences of Bizerte (Telecom)&quot;</span>{'\n'}
+                    {'  '}&#125;,{'\n'}
+                    {'  '}<span className="text-cyan-400">&quot;internshipExperience&quot;</span>: &#123;{'\n'}
+                    {'    '}<span className="text-purple-400">&quot;organization&quot;</span>: <span className="text-emerald-400">&quot;Centre National de l&apos;Informatique (CNI)&quot;</span>,{'\n'}
+                    {'    '}<span className="text-purple-400">&quot;environment&quot;</span>: <span className="text-emerald-400">&quot;Controlled Lab Environment (DVWA)&quot;</span>,{'\n'}
+                    {'    '}<span className="text-purple-400">&quot;stack&quot;</span>: [<span className="text-emerald-400">&quot;BunkerWeb WAF&quot;</span>, <span className="text-emerald-400">&quot;ModSecurity&quot;</span>, <span className="text-emerald-400">&quot;OWASP CRS&quot;</span>]{'\n'}
+                    {'  '}&#125;,{'\n'}
+                    {'  '}<span className="text-cyan-400">&quot;certificationsInPreparation&quot;</span>: [{'\n'}
+                    {'    '}<span className="text-yellow-400">&quot;eJPT – Junior Penetration Tester&quot;</span>,{'\n'}
+                    {'    '}<span className="text-yellow-400">&quot;eWPT – Web Application Penetration Tester&quot;</span>{'\n'}
+                    {'  '}]{'\n'}
                     <span className="text-gray-500">&#125;</span>
                   </code>
                 </pre>
               </div>
             </div>
 
-            <div className="pt-3 border-t border-cyber-cyan/10 flex items-center justify-between text-[11px] font-mono-cyber text-gray-500">
-              <span>SHA-256 Verified Integrity</span>
-              <span className="text-cyber-cyan">Encoding: UTF-8</span>
+            <div className="pt-4 mt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono text-gray-500">
+              <span>Format: Structured JSON</span>
+              <span className="text-cyan-400">Available for recruitment review</span>
             </div>
 
           </div>

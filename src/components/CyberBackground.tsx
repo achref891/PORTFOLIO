@@ -4,6 +4,10 @@ export const CyberBackground: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
+    // Respect reduced motion preference
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
@@ -20,17 +24,17 @@ export const CyberBackground: React.FC = () => {
     };
     window.addEventListener('resize', handleResize);
 
-    // Particle nodes
-    const nodeCount = Math.floor(Math.min(width, 1400) / 35);
+    // Subtle particle nodes
+    const nodeCount = Math.floor(Math.min(width, 1400) / 45);
     const nodes: { x: number; y: number; vx: number; vy: number; radius: number }[] = [];
 
     for (let i = 0; i < nodeCount; i++) {
       nodes.push({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.4,
-        vy: (Math.random() - 0.5) * 0.4,
-        radius: Math.random() * 1.5 + 0.5
+        vx: (Math.random() - 0.5) * 0.25,
+        vy: (Math.random() - 0.5) * 0.25,
+        radius: Math.random() * 1.2 + 0.4
       });
     }
 
@@ -49,7 +53,7 @@ export const CyberBackground: React.FC = () => {
         // Draw node
         ctx.beginPath();
         ctx.arc(p1.x, p1.y, p1.radius, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(0, 243, 255, 0.4)';
+        ctx.fillStyle = 'rgba(6, 182, 212, 0.3)';
         ctx.fill();
 
         for (let j = i + 1; j < nodes.length; j++) {
@@ -58,12 +62,12 @@ export const CyberBackground: React.FC = () => {
           const dy = p1.y - p2.y;
           const dist = Math.sqrt(dx * dx + dy * dy);
 
-          if (dist < 120) {
+          if (dist < 110) {
             ctx.beginPath();
             ctx.moveTo(p1.x, p1.y);
             ctx.lineTo(p2.x, p2.y);
-            ctx.strokeStyle = `rgba(0, 243, 255, ${0.12 * (1 - dist / 120)})`;
-            ctx.lineWidth = 0.6;
+            ctx.strokeStyle = `rgba(6, 182, 212, ${0.08 * (1 - dist / 110)})`;
+            ctx.lineWidth = 0.5;
             ctx.stroke();
           }
         }
@@ -81,20 +85,17 @@ export const CyberBackground: React.FC = () => {
   }, []);
 
   return (
-    <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-      {/* Cyber Grid */}
-      <div className="absolute inset-0 cyber-grid opacity-60" />
+    <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+      {/* Restrained Cyber Grid */}
+      <div className="absolute inset-0 cyber-grid opacity-40" />
 
-      {/* Dynamic Ambient Neon Radial Gradients */}
-      <div className="absolute top-[-10%] left-[15%] w-[600px] h-[600px] bg-cyber-blue/15 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute top-[25%] right-[-5%] w-[550px] h-[550px] bg-cyber-purple/15 rounded-full blur-[160px] pointer-events-none" />
-      <div className="absolute bottom-[10%] left-[5%] w-[500px] h-[500px] bg-cyber-magenta/10 rounded-full blur-[150px] pointer-events-none" />
+      {/* Subtle Ambient Radial Lighting */}
+      <div className="absolute top-[-10%] left-[10%] w-[500px] h-[500px] bg-cyan-600/10 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-[35%] right-[-5%] w-[450px] h-[450px] bg-indigo-600/10 rounded-full blur-[150px] pointer-events-none" />
+      <div className="absolute bottom-[5%] left-[5%] w-[400px] h-[400px] bg-cyan-900/10 rounded-full blur-[130px] pointer-events-none" />
 
-      {/* Interactive Cyber Mesh Canvas */}
+      {/* Network Canvas */}
       <canvas ref={canvasRef} className="absolute inset-0 opacity-40" />
-
-      {/* Subtle Scanline Overlay */}
-      <div className="absolute inset-0 scanline-overlay opacity-30 pointer-events-none" />
     </div>
   );
 };

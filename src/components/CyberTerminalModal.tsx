@@ -271,8 +271,8 @@ export const CyberTerminalModal: React.FC<CyberTerminalModalProps> = ({ isOpen, 
       case 'projects':
         output = (
           <div className="space-y-1 text-xs font-mono-cyber">
-            <p className="text-cyber-cyan font-bold">VERIFIED GITHUB REPOSITORIES:</p>
-            {PROJECTS.map((p, i) => (
+            <p className="text-cyber-cyan font-bold">PUBLIC SECURITY REPOSITORIES:</p>
+            {PROJECTS.filter(p => p.repoUrl).map((p, i) => (
               <p key={i} className="text-gray-300">
                 <span className="text-cyber-magenta font-bold">[{i + 1}]</span> <span className="text-white font-bold">{p.title}</span> — <a href={p.repoUrl} target="_blank" rel="noopener noreferrer" className="text-cyber-cyan hover:underline">{p.repoUrl}</a>
               </p>
