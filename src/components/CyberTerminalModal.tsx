@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Terminal as TerminalIcon, X, Maximize2, Minimize2, Sparkles, Download, Flag, Shield } from 'lucide-react';
+import { Terminal as TerminalIcon, X, Maximize2, Minimize2, Flag, Lock, Unlock, Key, CheckCircle2 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { PERSONAL_INFO, PROJECTS, CERTIFICATIONS } from '../data/portfolioData';
 import { cyberSound } from '../utils/cyberSound';
@@ -16,20 +16,26 @@ interface CommandHistoryItem {
 
 export const CyberTerminalModal: React.FC<CyberTerminalModalProps> = ({ isOpen, onClose }) => {
   const [input, setInput] = useState('');
+  const [isUnlocked, setIsUnlocked] = useState(false);
   const [history, setHistory] = useState<CommandHistoryItem[]>([
     {
-      command: 'welcome',
+      command: 'system-init',
       output: (
-        <div className="text-gray-300 space-y-1">
-          <p className="text-cyber-cyan font-bold">
-            🛡️ ACHREF SAIDANI // CYBER COMMAND INTERFACE [v2.4.0]
+        <div className="text-gray-300 space-y-1.5 font-mono-cyber">
+          <p className="text-cyber-cyan font-bold flex items-center space-x-2">
+            <Lock className="w-3.5 h-3.5 text-cyber-magenta animate-pulse" />
+            <span>ACHREF.SEC // RESTRICTED OPERATIVE SHELL [v2.4]</span>
           </p>
-          <p className="text-xs text-gray-400">
-            Node: <span className="text-emerald-400">TUN-SEC-01</span> | Access Level: <span className="text-cyber-magenta font-bold">ROOT (OPERATIVE)</span>
+          <p className="text-[11px] text-gray-400">
+            Node: <span className="text-emerald-400">TUN-SEC-01</span> | Session: <span className="text-yellow-400">RESTRICTED_GUEST</span>
           </p>
-          <p className="text-xs text-gray-400">
-            Type <span className="text-cyber-cyan font-bold">&apos;help&apos;</span> to inspect system commands, or find the hidden flag with <span className="text-cyber-magenta font-bold">&apos;cat flag.txt&apos;</span>.
-          </p>
+          <div className="p-2.5 rounded bg-[#080d26] border border-cyber-cyan/20 text-xs space-y-1">
+            <p className="text-cyber-magenta font-bold">🔒 CTF CHALLENGE: CAPTURE THE SECRET FLAG</p>
+            <p className="text-gray-300 text-[11px]">
+              The operational flag is encrypted in a secured vault. Type <span className="text-cyber-cyan font-bold">&apos;ls&apos;</span> to inspect directory contents and inspect <span className="text-yellow-300 font-bold">&apos;cat challenge.txt&apos;</span> to begin the cipher hunt.
+            </p>
+            <p className="text-gray-500 text-[10px]">Type &apos;help&apos; for all operative commands.</p>
+          </div>
         </div>
       )
     }
@@ -63,100 +69,208 @@ export const CyberTerminalModal: React.FC<CyberTerminalModalProps> = ({ isOpen, 
 
     const parts = trimmed.split(' ');
     const root = parts[0].toLowerCase();
-    const arg = parts.slice(1).join(' ').toLowerCase();
+    const arg = parts.slice(1).join(' ').trim();
 
     let output: React.ReactNode;
 
     switch (root) {
       case 'help':
         output = (
-          <div className="space-y-1 text-xs">
-            <p className="text-cyber-cyan font-bold mb-1">AVAILABLE OPERATIVE COMMANDS:</p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-gray-300">
-              <p><span className="text-cyber-green font-bold">whoami</span> - Inspect operative credentials &amp; identity</p>
-              <p><span className="text-cyber-magenta font-bold">cat flag.txt</span> - Decrypt secret CTF operational flag</p>
-              <p><span className="text-cyber-cyan font-bold">nmap</span> - Run port scan simulation on defense node</p>
-              <p><span className="text-cyber-cyan font-bold">projects</span> - Query verified public security repositories</p>
-              <p><span className="text-cyber-cyan font-bold">certs</span> - Verify eJPTv2 &amp; eWPT certification credentials</p>
-              <p><span className="text-cyber-green font-bold">skills</span> - Dump verified red/blue technical stack</p>
-              <p><span className="text-yellow-400 font-bold">download-cv</span> - Download official curriculum vitae (PDF)</p>
-              <p><span className="text-cyber-purple font-bold">contact</span> - Output encrypted communication coordinates</p>
+          <div className="space-y-1.5 text-xs font-mono-cyber">
+            <p className="text-cyber-cyan font-bold mb-1">OPERATIVE COMMAND REFERENCE:</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-gray-300 text-[11px]">
+              <p><span className="text-cyber-green font-bold">ls</span> - List files in current directory</p>
+              <p><span className="text-cyber-green font-bold">cat &lt;file&gt;</span> - Read file contents (e.g. challenge.txt)</p>
+              <p><span className="text-cyber-magenta font-bold">decode &lt;str&gt;</span> - Base64 cipher decoder utility</p>
+              <p><span className="text-yellow-400 font-bold">unlock &lt;pass&gt;</span> - Attempt vault unlock with secret key</p>
+              <p><span className="text-cyber-cyan font-bold">whoami</span> - Display candidate identity &amp; clearance</p>
+              <p><span className="text-cyber-cyan font-bold">nmap</span> - Run port scan against TUN-SEC-01</p>
+              <p><span className="text-cyber-cyan font-bold">skills</span> - Dump red/blue technical competencies</p>
+              <p><span className="text-cyber-cyan font-bold">projects</span> - Query verified GitHub repositories</p>
+              <p><span className="text-cyber-purple font-bold">download-cv</span> - Download official curriculum vitae (PDF)</p>
               <p><span className="text-gray-400 font-bold">clear</span> - Clear terminal buffer</p>
-              <p><span className="text-red-400 font-bold">exit</span> - Close interactive terminal console</p>
+              <p><span className="text-red-400 font-bold">exit</span> - Close terminal console</p>
             </div>
           </div>
         );
         break;
 
-      case 'whoami':
+      case 'ls':
+      case 'dir':
         output = (
-          <div className="text-xs space-y-1 text-gray-300">
-            <p className="text-cyber-cyan font-bold">{PERSONAL_INFO.name}</p>
-            <p><span className="text-gray-500">Title:</span> {PERSONAL_INFO.title}</p>
-            <p><span className="text-gray-500">Education:</span> {PERSONAL_INFO.education} ({PERSONAL_INFO.degree})</p>
-            <p><span className="text-gray-500">Internship:</span> {PERSONAL_INFO.internship} (Layered Web Security &amp; BunkerWeb WAF)</p>
-            <p><span className="text-gray-500">Status:</span> <span className="text-cyber-green font-bold">AVAILABLE FOR ENGINEERING ROLES</span></p>
+          <div className="text-xs font-mono-cyber space-y-1 text-gray-300">
+            <p className="text-gray-500 text-[10px]">drwxr-xr-x  4 operative operative 4096 Nov 27 05:00 .</p>
+            <p className="text-gray-500 text-[10px]">drwxr-xr-x  2 operative operative 4096 Nov 27 05:00 ..</p>
+            <p><span className="text-cyber-cyan">-rw-r--r--</span>  1 operative operative  184 Nov 27 05:00 <span className="text-yellow-300 font-bold">challenge.txt</span></p>
+            <p><span className="text-cyber-cyan">-rw-r--r--</span>  1 operative operative  256 Nov 27 05:00 <span className="text-cyber-magenta font-bold">flag.txt.vault</span></p>
+            <p><span className="text-cyber-cyan">-rwxr-xr-x</span>  1 operative operative  512 Nov 27 05:00 <span className="text-cyber-green font-bold">decoder_tool.py</span></p>
           </div>
         );
         break;
 
       case 'cat':
-        if (arg === 'flag.txt' || arg === 'flag') {
+        if (!arg) {
+          output = <p className="text-xs text-red-400">usage: cat &lt;filename&gt; (try &apos;cat challenge.txt&apos;)</p>;
+        } else if (arg === 'challenge.txt' || arg === 'hint.txt' || arg === 'hint') {
+          output = (
+            <div className="p-3 rounded bg-[#070e28] border border-cyber-cyan/30 text-xs font-mono-cyber space-y-2">
+              <p className="text-cyber-cyan font-bold">[🔐 MISSION 01: CIPHER CHALLENGE]</p>
+              <p className="text-gray-300 text-[11px] leading-relaxed">
+                The master flag is locked inside an AES-256 encrypted vault (<span className="text-cyber-magenta font-bold">flag.txt.vault</span>).
+              </p>
+              <div className="p-2 rounded bg-black/60 border border-white/10 space-y-1 text-[11px]">
+                <p className="text-yellow-400 font-bold">INVESTIGATION CLUE:</p>
+                <p className="text-gray-300">
+                  Intercepted Base64 authorization token: <span className="text-cyber-green font-bold select-all bg-emerald-950/60 px-1 py-0.5 rounded border border-emerald-500/40">c2VjdXJpbmV0cw==</span>
+                </p>
+                <p className="text-gray-400 text-[10px]">
+                  Hint: The token reveals the name of Achref&apos;s university cybersecurity &amp; CTF club at TEK-UP.
+                </p>
+              </div>
+              <p className="text-[11px] text-gray-300">
+                Run <span className="text-cyber-green font-bold">decode c2VjdXJpbmV0cw==</span> then authenticate with <span className="text-cyber-magenta font-bold">unlock &lt;passphrase&gt;</span>.
+              </p>
+            </div>
+          );
+        } else if (arg === 'flag.txt' || arg === 'flag.txt.vault') {
+          if (isUnlocked) {
+            output = (
+              <div className="p-3 rounded bg-emerald-950/80 border border-emerald-500/60 text-xs font-mono-cyber space-y-1">
+                <p className="text-emerald-400 font-bold">[+] VAULT UNLOCKED // CAPTURED FLAG:</p>
+                <p className="text-sm font-bold text-yellow-300 bg-black/60 p-2 rounded border border-yellow-500/40 tracking-wider">
+                  FLAG&#123;4chr3f_w4zuh_p3nt35t_c7f_w1nn3r_2026&#125;
+                </p>
+              </div>
+            );
+          } else {
+            cyberSound.playWarning();
+            output = (
+              <div className="p-2.5 rounded bg-red-950/60 border border-red-500/40 text-xs font-mono-cyber space-y-1">
+                <p className="text-red-400 font-bold flex items-center space-x-1.5">
+                  <Lock className="w-3.5 h-3.5 text-red-400" />
+                  <span>[!] ACCESS DENIED: flag.txt is encrypted!</span>
+                </p>
+                <p className="text-gray-300 text-[11px]">
+                  Status: LOCKED (AES-256). Read <span className="text-cyber-cyan font-bold">&apos;cat challenge.txt&apos;</span> to solve the cipher and unlock the vault.
+                </p>
+              </div>
+            );
+          }
+        } else if (arg === 'decoder_tool.py') {
+          output = (
+            <div className="text-xs font-mono-cyber text-gray-300 space-y-1 bg-black/50 p-2 rounded">
+              <p className="text-gray-500"># Python tool wrapper</p>
+              <p className="text-cyber-green">def decode(token): return base64.b64decode(token).decode()</p>
+              <p className="text-gray-400 text-[10px]">Use the built-in shell command: decode &lt;base64_string&gt;</p>
+            </div>
+          );
+        } else {
+          output = <p className="text-xs text-red-400 font-mono-cyber">cat: {arg}: No such file. Type &apos;ls&apos; for available files.</p>;
+        }
+        break;
+
+      case 'decode':
+      case 'base64':
+        if (!arg) {
+          output = <p className="text-xs text-red-400 font-mono-cyber">usage: decode &lt;base64_string&gt; (e.g. decode c2VjdXJpbmV0cw==)</p>;
+        } else {
+          try {
+            const decoded = atob(arg.replace(/"/g, ''));
+            cyberSound.playChirp();
+            output = (
+              <div className="p-2.5 rounded bg-[#071329] border border-cyber-cyan/30 text-xs font-mono-cyber space-y-1">
+                <p className="text-cyber-cyan font-bold">[+] BASE64 DECODED SUCCESSFULLY:</p>
+                <p className="text-white">
+                  Payload: <span className="text-yellow-300 font-bold bg-black/60 px-1.5 py-0.5 rounded border border-yellow-500/30">&apos;{decoded}&apos;</span>
+                </p>
+                <p className="text-emerald-400 text-[10px]">
+                  Next step: Authenticate using <span className="text-cyber-magenta font-bold">unlock {decoded}</span> to decrypt the vault!
+                </p>
+              </div>
+            );
+          } catch {
+            cyberSound.playWarning();
+            output = <p className="text-xs text-red-400 font-mono-cyber">[-] DECODE ERROR: Input is not valid Base64 string.</p>;
+          }
+        }
+        break;
+
+      case 'unlock':
+      case 'auth':
+        const cleanArg = arg.toLowerCase().replace(/['"]/g, '');
+        if (!cleanArg) {
+          output = <p className="text-xs text-red-400 font-mono-cyber">usage: unlock &lt;passphrase&gt;</p>;
+        } else if (cleanArg === 'securinets' || cleanArg === 'securinets-tekup' || cleanArg === 'securinetstekup') {
+          setIsUnlocked(true);
           cyberSound.playAccessGranted();
           confetti({
-            particleCount: 80,
-            spread: 70,
+            particleCount: 100,
+            spread: 80,
             origin: { y: 0.6 },
             colors: ['#00f3ff', '#ff007f', '#9d4edd', '#00ff66']
           });
           output = (
-            <div className="p-3 rounded bg-emerald-950/60 border border-emerald-500/50 space-y-1.5 text-xs">
+            <div className="p-3.5 rounded bg-emerald-950/80 border border-emerald-500/60 text-xs font-mono-cyber space-y-2">
               <div className="flex items-center space-x-2 text-emerald-400 font-bold">
-                <Flag className="w-4 h-4 animate-bounce" />
-                <span>[+] ACCESS GRANTED // CTF FLAG CAPTURED:</span>
+                <Unlock className="w-4 h-4 text-emerald-400 animate-bounce" />
+                <span>[+] PASSPHRASE ACCEPTED: &apos;securinets&apos; // VAULT DECRYPTED</span>
               </div>
-              <p className="font-mono-cyber text-sm text-yellow-300 font-extrabold tracking-widest bg-black/60 p-2 rounded border border-yellow-500/30 selection:bg-yellow-400 selection:text-black">
-                FLAG&#123;4chr3f_cyp3r_0p3r4t1v3_2026&#125;
+              <p className="text-gray-300 text-[11px]">
+                PBKDF2 SHA-256 verification: <span className="text-emerald-400 font-bold">VALID</span>. Extracting flag:
               </p>
-              <p className="text-[10px] text-gray-400">
-                You bypassed security protocols. Telemetry confirms candidate proficiency in curiosity &amp; exploitation!
+              <div className="p-2.5 rounded bg-black/70 border border-yellow-500/50 text-sm font-extrabold text-yellow-300 tracking-widest select-all">
+                FLAG&#123;4chr3f_w4zuh_p3nt35t_c7f_w1nn3r_2026&#125;
+              </div>
+              <p className="text-gray-400 text-[10px]">
+                Congratulations! You successfully reversed the cipher and demonstrated practical analysis skills.
               </p>
             </div>
           );
-        } else if (arg === 'skills.txt') {
-          output = <p className="text-xs text-gray-300">Wazuh SIEM, Burp Suite, Nmap, BunkerWeb, ModSecurity, OWASP CRS, Python, Docker, Linux, Hydra, n8n</p>;
         } else {
-          output = <p className="text-xs text-red-400">cat: {arg || 'file'}: No such file or directory. Try &apos;cat flag.txt&apos;</p>;
+          cyberSound.playWarning();
+          output = (
+            <div className="p-2.5 rounded bg-red-950/50 border border-red-500/40 text-xs font-mono-cyber space-y-1">
+              <p className="text-red-400 font-bold">[-] AUTHENTICATION FAILED: Invalid passphrase.</p>
+              <p className="text-gray-400 text-[10px]">
+                Hint: Read &apos;cat challenge.txt&apos; and decode the Base64 token with &apos;decode c2VjdXJpbmV0cw==&apos;.
+              </p>
+            </div>
+          );
         }
         break;
 
-      case 'flag':
-        handleCommand('cat flag.txt');
-        return;
-
-      case 'nmap':
-      case 'scan':
+      case 'whoami':
         output = (
           <div className="text-xs font-mono-cyber space-y-1 text-gray-300">
-            <p className="text-cyber-cyan font-bold">Starting Nmap 7.94 ( https://nmap.org ) at 2026-11-27 05:00 CET</p>
+            <p className="text-cyber-cyan font-bold">{PERSONAL_INFO.name}</p>
+            <p><span className="text-gray-500">Headline:</span> {PERSONAL_INFO.title}</p>
+            <p><span className="text-gray-500">Degree:</span> {PERSONAL_INFO.degree}</p>
+            <p><span className="text-gray-500">Internship:</span> {PERSONAL_INFO.internship} (Layered Web Security &amp; BunkerWeb WAF)</p>
+            <p><span className="text-gray-500">Certifications:</span> eJPT (INE Security, 2026) | eWPT (INE Security, 2026)</p>
+          </div>
+        );
+        break;
+
+      case 'nmap':
+        output = (
+          <div className="text-xs font-mono-cyber space-y-1 text-gray-300">
+            <p className="text-cyber-cyan font-bold">Starting Nmap 7.94 ( https://nmap.org )</p>
             <p>Nmap scan report for TUN-SEC-01 (10.0.0.1)</p>
-            <p className="text-gray-400">Host is up (0.00032s latency).</p>
             <div className="pt-1 text-[11px]">
               <p className="text-gray-500 font-bold">PORT     STATE SERVICE       VERSION</p>
               <p><span className="text-cyber-green font-bold">22/tcp   open</span>  ssh           OpenSSH 9.6p1 (Ed25519 Key-Only)</p>
               <p><span className="text-cyber-green font-bold">80/tcp   open</span>  http          BunkerWeb WAF (ModSecurity CRS 942100)</p>
               <p><span className="text-cyber-green font-bold">443/tcp  open</span>  ssl/https     Nginx Reverse Proxy (TLS 1.3 Strict)</p>
               <p><span className="text-cyber-green font-bold">5601/tcp open</span>  kibana/wazuh  Wazuh Dashboard 4.14</p>
-              <p><span className="text-cyber-magenta font-bold">5678/tcp open</span>  n8n-webhook   SOAR Agentic AI Automation Pipeline</p>
             </div>
-            <p className="text-emerald-400 font-bold pt-1">Service detection performed. 0 vulnerabilities exposed. Hardened state confirmed.</p>
+            <p className="text-emerald-400 font-bold pt-1">0 vulnerabilities exposed. Hardened state confirmed.</p>
           </div>
         );
         break;
 
       case 'projects':
         output = (
-          <div className="space-y-1 text-xs">
+          <div className="space-y-1 text-xs font-mono-cyber">
             <p className="text-cyber-cyan font-bold">VERIFIED GITHUB REPOSITORIES:</p>
             {PROJECTS.map((p, i) => (
               <p key={i} className="text-gray-300">
@@ -167,22 +281,9 @@ export const CyberTerminalModal: React.FC<CyberTerminalModalProps> = ({ isOpen, 
         );
         break;
 
-      case 'certs':
-        output = (
-          <div className="space-y-1 text-xs">
-            <p className="text-cyber-cyan font-bold">VERIFIED PROFESSIONAL CREDENTIALS:</p>
-            {CERTIFICATIONS.map((c, i) => (
-              <p key={i} className="text-gray-300">
-                <span className="text-cyber-green font-bold">✓</span> <span className="text-white font-bold">{c.name}</span> ({c.issuer}, {c.year}) — <span className="text-gray-400">{c.verificationNote}</span>
-              </p>
-            ))}
-          </div>
-        );
-        break;
-
       case 'skills':
         output = (
-          <div className="space-y-1.5 text-xs text-gray-300">
+          <div className="space-y-1 text-xs font-mono-cyber text-gray-300">
             <p><span className="text-cyber-cyan font-bold">Blue Team &amp; SIEM:</span> Wazuh, OpenSearch, auditd, Syslog, FIM, MITRE ATT&CK</p>
             <p><span className="text-cyber-magenta font-bold">Security Tools:</span> BunkerWeb, ModSecurity, OWASP CRS, Burp Suite, Nmap, Metasploit, Hydra</p>
             <p><span className="text-cyber-blue font-bold">Networking:</span> TCP/IP, DNS, HTTP/S, SSH, FTP, NAT, VLANs, routing &amp; switching, firewalls</p>
@@ -193,22 +294,20 @@ export const CyberTerminalModal: React.FC<CyberTerminalModalProps> = ({ isOpen, 
 
       case 'download-cv':
       case 'cv':
-      case 'resume':
         const link = document.createElement('a');
         link.href = PERSONAL_INFO.cvFile;
         link.download = 'Achref_Saidani_CV.pdf';
         link.click();
         output = (
-          <div className="text-xs text-cyber-green flex items-center space-x-1.5 font-bold">
-            <Download className="w-4 h-4 text-cyber-green animate-bounce" />
-            <span>[+] CV dispatch initiated! Downloading Achref_Saidani_CV.pdf...</span>
+          <div className="text-xs text-cyber-green font-mono-cyber font-bold">
+            [+] Initiating CV download: Achref_Saidani_CV.pdf
           </div>
         );
         break;
 
       case 'contact':
         output = (
-          <div className="space-y-1 text-xs text-gray-300">
+          <div className="space-y-1 text-xs font-mono-cyber text-gray-300">
             <p><span className="text-gray-500">Email:</span> <a href={`mailto:${PERSONAL_INFO.email}`} className="text-cyber-cyan hover:underline font-bold">{PERSONAL_INFO.email}</a></p>
             <p><span className="text-gray-500">Phone:</span> <span className="text-white font-bold">{PERSONAL_INFO.phone}</span></p>
             <p><span className="text-gray-500">LinkedIn:</span> <a href={PERSONAL_INFO.linkedin} target="_blank" rel="noopener noreferrer" className="text-cyber-cyan hover:underline">{PERSONAL_INFO.linkedin}</a></p>
@@ -230,8 +329,8 @@ export const CyberTerminalModal: React.FC<CyberTerminalModalProps> = ({ isOpen, 
       default:
         cyberSound.playWarning();
         output = (
-          <p className="text-xs text-red-400">
-            command not found: {trimmed}. Type <span className="text-cyber-cyan font-bold">&apos;help&apos;</span> for available commands.
+          <p className="text-xs text-red-400 font-mono-cyber">
+            command not found: {trimmed}. Type <span className="text-cyber-cyan font-bold">&apos;help&apos;</span> or &apos;cat challenge.txt&apos;.
           </p>
         );
         break;
@@ -297,7 +396,11 @@ export const CyberTerminalModal: React.FC<CyberTerminalModalProps> = ({ isOpen, 
           </div>
 
           <div className="flex items-center space-x-3 text-gray-400 text-[11px]">
-            <span className="text-emerald-400 font-bold hidden sm:inline">CTF MODE: ACTIVE</span>
+            <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+              isUnlocked ? 'bg-emerald-950 text-emerald-400 border border-emerald-500/40' : 'bg-yellow-950 text-yellow-400 border border-yellow-500/40'
+            }`}>
+              {isUnlocked ? 'FLAG: CAPTURED' : 'CTF: LOCKED'}
+            </span>
             <button
               onClick={() => setIsMaximized(!isMaximized)}
               className="p-1 hover:text-cyber-cyan transition-colors"
@@ -338,7 +441,7 @@ export const CyberTerminalModal: React.FC<CyberTerminalModalProps> = ({ isOpen, 
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder="type 'help', 'cat flag.txt', 'whoami', 'download-cv'..."
+            placeholder="type 'help', 'ls', 'cat challenge.txt', 'decode', 'unlock'..."
             className="flex-1 bg-transparent text-white focus:outline-none placeholder-gray-600 font-mono-cyber caret-cyber-cyan"
             autoFocus
           />

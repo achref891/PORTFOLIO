@@ -75,20 +75,20 @@ export const Hero: React.FC<HeroProps> = ({ onExploreProjects, onContactMe, onOp
           {/* Left Console Panel (lg:col-span-7) */}
           <div className="lg:col-span-7 space-y-6">
             
-            {/* Terminal Command Prompt */}
-            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded bg-[#090e24] border border-cyber-cyan/30 text-xs font-mono-cyber text-cyber-cyan shadow-[0_0_15px_rgba(0,243,255,0.15)]">
+              {/* Terminal Command Prompt - Secret Shell Trigger */}
               <button
                 onClick={onOpenTerminal}
-                className="flex items-center space-x-1.5 hover:text-white transition-colors cursor-pointer"
-                title="Click to launch interactive Linux CLI terminal"
+                className="inline-flex items-center space-x-2 px-3 py-1 rounded bg-[#090e24] border border-cyber-cyan/30 text-xs font-mono-cyber text-cyber-cyan shadow-[0_0_15px_rgba(0,243,255,0.15)] hover:border-cyber-cyan hover:shadow-neon-cyan transition-all cursor-pointer group"
+                title="Click or press '`' (backtick) to access operative shell"
               >
-                <TerminalIcon className="w-3.5 h-3.5 text-cyber-magenta animate-pulse" />
-                <span>~/operative/achref.sec</span>
-                <span className="text-[10px] px-1 rounded bg-cyber-magenta/20 text-cyber-magenta font-bold">CLI [OPEN]</span>
+                <TerminalIcon className="w-3.5 h-3.5 text-cyber-magenta group-hover:animate-spin" />
+                <span className="group-hover:text-white transition-colors">~/operative/achref.sec</span>
+                <span className="text-gray-500">|</span>
+                <span className="text-cyber-green text-[10px] flex items-center space-x-1">
+                  <span className="w-1.5 h-1.5 rounded-full bg-cyber-green animate-pulse" />
+                  <span>ONLINE</span>
+                </span>
               </button>
-              <span className="text-gray-500">|</span>
-              <span className="text-cyber-green">status: online</span>
-            </div>
 
             {/* Greeting & Name */}
             <div>
@@ -195,12 +195,10 @@ export const Hero: React.FC<HeroProps> = ({ onExploreProjects, onContactMe, onOp
                   </div>
                   <span className="text-cyber-cyan font-bold tracking-wider">wazuh-alerts.log // live-telemetry</span>
                 </div>
-                <button
-                  onClick={onOpenTerminal}
-                  className="text-cyber-magenta hover:underline flex items-center space-x-1 text-[10px] font-bold"
-                >
-                  <span>[Launch Interactive CLI]</span>
-                </button>
+                <span className="text-cyber-green flex items-center space-x-1 text-[10px]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-cyber-green animate-ping" />
+                  <span>STREAMING</span>
+                </span>
               </div>
               <div className="space-y-1.5 overflow-hidden min-h-[75px]">
                 {LIVE_TERMINAL_LOGS.slice(Math.max(0, logIndex - 2), logIndex + 1).map((log, i) => (

@@ -1,15 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { 
   Shield, 
-  Terminal, 
   Github, 
   Linkedin, 
   Menu, 
   X, 
   Volume2, 
   VolumeX, 
-  Download,
-  Terminal as TerminalIcon
+  Download
 } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { cyberSound } from '../utils/cyberSound';
@@ -80,7 +78,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, setActiveSection,
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-14">
           
-          {/* Logo / Handle */}
+          {/* Logo / Handle - Clicking 3 times triggers terminal easter egg */}
           <div className="flex items-center space-x-3">
             <button 
               onClick={() => scrollTo('hero')} 
@@ -123,24 +121,14 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, setActiveSection,
           {/* Header Controls & Socials */}
           <div className="flex items-center space-x-2 sm:space-x-3">
             
-            {/* Interactive CLI Trigger */}
-            <button
-              onClick={onOpenTerminal}
-              className="px-2.5 py-1 rounded bg-[#090e25] border border-cyber-magenta/50 text-cyber-magenta hover:bg-cyber-magenta/20 transition-all text-xs font-bold flex items-center space-x-1"
-              title="Launch Interactive Terminal (Press ` key)"
-            >
-              <TerminalIcon className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">&gt;_ CLI</span>
-            </button>
-
             {/* Download CV */}
             <button
               onClick={downloadCV}
-              className="px-2.5 py-1 rounded bg-[#07132a] border border-cyber-cyan/40 text-cyber-cyan hover:bg-cyber-cyan/20 transition-all text-xs font-bold flex items-center space-x-1"
+              className="px-3 py-1.5 rounded bg-[#07132a] border border-cyber-cyan/50 text-cyber-cyan hover:bg-cyber-cyan/20 hover:border-cyber-cyan hover:shadow-neon-cyan transition-all text-xs font-bold flex items-center space-x-1.5"
               title="Download Achref Saidani CV (PDF)"
             >
               <Download className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">CV.PDF</span>
+              <span>CV.PDF</span>
             </button>
 
             {/* Cyber SFX Audio Toggle */}
@@ -209,23 +197,21 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, setActiveSection,
           ))}
           <div className="pt-3 border-t border-cyber-cyan/20 flex items-center justify-between text-xs text-gray-400">
             <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onOpenTerminal();
-              }}
-              className="text-cyber-magenta font-bold flex items-center space-x-1"
-            >
-              <TerminalIcon className="w-3.5 h-3.5" />
-              <span>Launch Terminal CLI</span>
-            </button>
-
-            <button
               onClick={downloadCV}
               className="text-cyber-cyan font-bold flex items-center space-x-1"
             >
               <Download className="w-3.5 h-3.5" />
-              <span>Download CV</span>
+              <span>Download CV (PDF)</span>
             </button>
+
+            <div className="flex space-x-3">
+              <a href={PERSONAL_INFO.github} target="_blank" rel="noopener noreferrer" className="hover:text-cyber-cyan">
+                GitHub
+              </a>
+              <a href={PERSONAL_INFO.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-cyber-cyan">
+                LinkedIn
+              </a>
+            </div>
           </div>
         </div>
       )}
